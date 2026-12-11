@@ -87,3 +87,5 @@ Personas: **PO** (product owner who owns a client specification),
 ING-4 (Confluence import), BKL-8 (export), TKT-5 (second ticketing system), OBS-4 (dashboard),
 MEM-4/5 (summarisation, memory view), RAG-3/4 (hybrid search, live re-indexing), UI-3 (thread list), BKL-7, TKT-4.
 These are pulled in only if a sprint finishes early.
+
+ING-3 (French or English specifications, configurable backlog language) was moved out of Sprint 2 to keep the sprint within capacity; planned for Sprint 3 if velocity allows.
