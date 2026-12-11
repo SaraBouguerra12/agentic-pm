@@ -53,5 +53,19 @@ services:
       NODE_OPTIONS: --max-old-space-size=512
     mem_limit: 768m
 
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    profiles: ["app"]
+    env_file: .env
+    depends_on:
+      - langfuse
+      - postgres
+      - redis
+    volumes:
+      - ./src:/app/src
+    mem_limit: 1g
 volumes:
   pgdata:
+
