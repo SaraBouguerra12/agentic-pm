@@ -5,6 +5,7 @@ moved to `langchain_core`. We register them before importing the handler.
 Needed because the self-hosted Langfuse server is v2 (v3 is too heavy for
 our RAM budget) while deepagents requires langchain 1.x.
 """
+
 import sys
 import types
 
