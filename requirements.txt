@@ -4,3 +4,6 @@ langchain-ollama
 langfuse>=2.60,<3
 pydantic-settings
 langchain
+markitdown[docx]
+pymupdf4llm
+python-multipart
