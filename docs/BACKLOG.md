@@ -31,10 +31,10 @@ Personas: **PO** (product owner who owns a client specification),
 | ID | Story | Brief | Prio | SP | Status |
 |---|---|---|---|---|---|
 | E2-1 | As a PO, I want to upload a PDF, DOCX or Markdown specification so that the system can work on it | ING-1 | Must | 5 | To do |
-| E2-2 | As a PO, I want the document parsed by section and indexed per project so that retrieval cites sections | ING-2 | Must | 8 | To do |
-| E2-3 | As an Analyst, I want a Scrum knowledge base (user stories, INVEST, Gherkin, DoR/DoD, estimation) indexed in pgvector so that agents follow good practice | RAG-1 | Must | 8 | To do |
-| E2-4 | As a PO, I want French or English specifications with a configurable backlog language | ING-3 | Should | 3 | To do |
-| E2-5 | As a PO, I want a web chat with streaming, file upload and progress display | UI-1 | Must | 8 | To do |
+| E2-2 | As a PO, I want the document parsed with its structure (headings, numbered sections, tables) so that nothing is lost | ING-2 | Must | 5 | To do |
+| E2-3 | As a PO, I want the parsed document split by section and indexed per project so that retrieval can cite sections | ING-2 | Must | 5 | To do |
+| E2-4 | As an Analyst, I want a Scrum knowledge base (user stories, INVEST, Gherkin, DoR/DoD, estimation) indexed in pgvector so that agents follow good practice | RAG-1 | Must | 8 | To do |
+| E2-5 | As a PO, I want a web chat with streaming, file upload, progress display and persistent threads | UI-1 | Must | 8 | To do |
 | E2-6 | As a user, I want to log in and have my own threads, isolated from other users | MEM-1 | Must | 5 | To do |
 
 ## E3 - Analysis and clarification (Sprint 3)
