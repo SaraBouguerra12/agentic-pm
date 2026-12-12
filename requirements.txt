@@ -9,3 +9,7 @@ pymupdf4llm
 python-multipart
 psycopg[binary]
 pgvector
+fastapi
+uvicorn
+PyJWT
+pwdlib[argon2]

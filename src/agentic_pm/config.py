@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     postgres_host: str = "postgres"
     postgres_port: int = 5432
 
+    jwt_secret: str = ""
+    jwt_expire_minutes: int = 480
+
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "http://langfuse:3000"
