@@ -1,4 +1,5 @@
 from functools import lru_cache
+from urllib.parse import quote
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,9 +13,25 @@ class Settings(BaseSettings):
     ollama_base_url: str = "http://host.docker.internal:11434"
     ollama_model: str = "qwen3:4b"
 
+    embedding_model: str = "bge-m3"
+    embedding_dim: int = 1024
+
+    postgres_user: str = "agentic"
+    postgres_password: str = ""
+    postgres_db: str = "agentic_pm"
+    postgres_host: str = "postgres"
+    postgres_port: int = 5432
+
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "http://langfuse:3000"
+
+    @property
+    def database_url(self) -> str:
+        user = quote(self.postgres_user, safe="")
+        password = quote(self.postgres_password, safe="")
+        host = f"{self.postgres_host}:{self.postgres_port}"
+        return f"postgresql://{user}:{password}@{host}/{self.postgres_db}"
 
 
 @lru_cache

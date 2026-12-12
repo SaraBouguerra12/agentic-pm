@@ -7,3 +7,5 @@ langchain
 markitdown[docx]
 pymupdf4llm
 python-multipart
+psycopg[binary]
+pgvector
