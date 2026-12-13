@@ -24,18 +24,18 @@ Personas: **PO** (product owner who owns a client specification),
 | E1-1 | As an Admin, I want the whole infrastructure to start with `docker compose up` so that I can run it anywhere | Stack | Must | 5 | Done |
 | E1-2 | As an Admin, I want CI on every pull request so that regressions are caught early | Quality | Must | 3 | Done |
 | E1-3 | As an Analyst, I want every LLM call traced in Langfuse so that I can audit runs | OBS-1 | Must | 3 | Done |
-| E1-4 | As an Admin, I want a documented architecture and DoD so that the project is understandable | Process | Must | 2 | In progress |
+| E1-4 | As an Admin, I want a documented architecture and DoD so that the project is understandable | Process | Must | 2 | Done |
 
 ## E2 - Ingestion and knowledge base (Sprint 2)
 
 | ID | Story | Brief | Prio | SP | Status |
 |---|---|---|---|---|---|
-| E2-1 | As a PO, I want to upload a PDF, DOCX or Markdown specification so that the system can work on it | ING-1 | Must | 5 | To do |
-| E2-2 | As a PO, I want the document parsed with its structure (headings, numbered sections, tables) so that nothing is lost | ING-2 | Must | 5 | To do |
-| E2-3 | As a PO, I want the parsed document split by section and indexed per project so that retrieval can cite sections | ING-2 | Must | 5 | To do |
-| E2-4 | As an Analyst, I want a Scrum knowledge base (user stories, INVEST, Gherkin, DoR/DoD, estimation) indexed in pgvector so that agents follow good practice | RAG-1 | Must | 8 | To do |
-| E2-5 | As a PO, I want a web chat with streaming, file upload, progress display and persistent threads | UI-1 | Must | 8 | To do |
-| E2-6 | As a user, I want to log in and have my own threads, isolated from other users | MEM-1 | Must | 5 | To do |
+| E2-1 | As a PO, I want to upload a PDF, DOCX or Markdown specification so that the system can work on it | ING-1 | Must | 5 | Done |
+| E2-2 | As a PO, I want the document parsed with its structure (headings, numbered sections, tables) so that nothing is lost | ING-2 | Must | 5 | Done |
+| E2-3 | As a PO, I want the parsed document split by section and indexed per project so that retrieval can cite sections | ING-2 | Must | 5 | Done |
+| E2-4 | As an Analyst, I want a Scrum knowledge base (user stories, INVEST, Gherkin, DoR/DoD, estimation) indexed in pgvector so that agents follow good practice | RAG-1 | Must | 8 | Done |
+| E2-5 | As a PO, I want a web chat with streaming, file upload, progress display and persistent threads | UI-1 | Must | 8 | Done |
+| E2-6 | As a user, I want to log in and have my own threads, isolated from other users | MEM-1 | Must | 5 | Done |
 
 ## E3 - Analysis and clarification (Sprint 3)
 
@@ -89,3 +89,5 @@ MEM-4/5 (summarisation, memory view), RAG-3/4 (hybrid search, live re-indexing),
 These are pulled in only if a sprint finishes early.
 
 ING-3 (French or English specifications, configurable backlog language) was moved out of Sprint 2 to keep the sprint within capacity; planned for Sprint 3 if velocity allows.
+
+E3-6 (ANA-5) is largely covered by the Sprint 2 chat and will be verified in Sprint 3. E4-6 and E5-3 are deferred to Sprint 6 if time allows. See docs/SPRINT_2.md for the velocity and the replanning.
