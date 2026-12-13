@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import datetime
 from uuid import UUID
 
 import psycopg
@@ -23,6 +24,12 @@ class SearchHit(BaseModel):
     text: str
     has_table: bool
     score: float
+
+
+class DocumentInfo(BaseModel):
+    filename: str
+    chunks: int
+    created_at: datetime
 
 
 class SpecStore:
@@ -229,3 +236,19 @@ class SpecStore:
         with self._connect() as conn:
             self._assert_owner(conn, owner_id, project_id)
             conn.execute("DELETE FROM projects WHERE id = %s", (project_id,))
+
+    def list_documents(self, owner_id: str, project_id: UUID) -> list[DocumentInfo]:
+        with self._connect() as conn:
+            self._assert_owner(conn, owner_id, project_id)
+            rows = conn.execute(
+                """
+                SELECT d.filename, count(c.id), d.created_at
+                FROM documents d
+                LEFT JOIN spec_chunks c ON c.document_id = d.id
+                WHERE d.project_id = %s
+                GROUP BY d.id
+                ORDER BY d.created_at
+                """,
+                (project_id,),
+            ).fetchall()
+        return [DocumentInfo(filename=r[0], chunks=r[1], created_at=r[2]) for r in rows]

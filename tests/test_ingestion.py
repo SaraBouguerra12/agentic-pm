@@ -8,6 +8,7 @@ from agentic_pm.ingestion import ingest_file
 from agentic_pm.ingestion.chunker import split_markdown
 from agentic_pm.ingestion.parser import (
     EmptyDocumentError,
+    InvalidDocumentError,
     UnsupportedFormatError,
     to_markdown,
 )
@@ -134,4 +135,12 @@ def test_empty_document_is_rejected(tmp_path):
     path = tmp_path / "empty.md"
     path.write_text("   \n", encoding="utf-8")
     with pytest.raises(EmptyDocumentError):
+        to_markdown(path)
+
+
+@pytest.mark.parametrize("name", ["fake.docx", "fake.pdf"])
+def test_file_whose_content_does_not_match_its_extension_is_rejected(tmp_path, name):
+    path = tmp_path / name
+    path.write_bytes(b"this is plain text, not a real document")
+    with pytest.raises(InvalidDocumentError):
         to_markdown(path)
