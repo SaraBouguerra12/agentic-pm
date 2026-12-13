@@ -83,7 +83,23 @@ services:
       - ./src:/app/src
     restart: unless-stopped
     mem_limit: 768m
+  ui:
+    build:
+      context: .
+      dockerfile: docker/ui.Dockerfile
+    profiles: ["app"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      - api
+    volumes:
+      - ./ui:/app/ui
+    restart: unless-stopped
+    mem_limit: 512m
 volumes:
   pgdata:
+
 
 

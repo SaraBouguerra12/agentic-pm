@@ -2,3 +2,4 @@ pytest
 ruff
 python-docx
 reportlab
+streamlit
