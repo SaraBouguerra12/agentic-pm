@@ -10,6 +10,7 @@ A story is **Done** only when all of the following are true.
 ## Behaviour
 - [ ] All acceptance criteria (Given / When / Then) of the story are met and demonstrated.
 - [ ] The feature works end to end through `docker compose up`, not only in isolation.
+- [ ] The feature has been run once end to end with the real model, not only with test doubles.
 - [ ] Structured outputs are validated by a Pydantic schema.
 
 ## Safety
@@ -30,3 +31,4 @@ A story is **Done** only when all of the following are true.
 A story is **Ready** for a sprint when it has: the "As a / I want / so that" format,
 at least two Given / When / Then criteria (one negative case), a link to the brief
 requirement it covers, an estimate in story points, and no unresolved dependency.
+
