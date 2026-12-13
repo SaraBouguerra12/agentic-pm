@@ -25,3 +25,21 @@ class HashEmbeddings(Embeddings):
 
     def embed_query(self, text: str) -> list[float]:
         return self._embed(text)
+
+
+class ScriptedLLM:
+    """Stand-in chat model: streams a fixed answer word by word and records its prompts."""
+
+    def __init__(self, answer: str = "The limit is five books (section 2.2).") -> None:
+        self.answer = answer
+        self.fail = False
+        self.calls: list[list] = []
+
+    def stream(self, messages, config=None):
+        from langchain_core.messages import AIMessageChunk
+
+        self.calls.append(messages)
+        if self.fail:
+            raise RuntimeError("model unavailable")
+        for word in self.answer.split(" "):
+            yield AIMessageChunk(content=word + " ")

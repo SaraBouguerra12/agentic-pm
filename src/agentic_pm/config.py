@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     postgres_host: str = "postgres"
     postgres_port: int = 5432
 
+    max_upload_mb: int = 10
+    chat_history_messages: int = 10
+    retrieval_k: int = 4
+
     jwt_secret: str = ""
     jwt_expire_minutes: int = 480
 

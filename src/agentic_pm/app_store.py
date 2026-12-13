@@ -25,6 +25,13 @@ class Thread(BaseModel):
     project_id: UUID | None = None
 
 
+class Message(BaseModel):
+    id: int
+    role: str
+    content: str
+    created_at: datetime
+
+
 class AppStore:
     """Application data: user accounts and conversation threads, isolated per user."""
 
@@ -70,6 +77,20 @@ class AppStore:
                 """
             )
             conn.execute("CREATE INDEX IF NOT EXISTS threads_owner_idx ON threads (owner_id)")
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS messages (
+                    id bigserial PRIMARY KEY,
+                    thread_id uuid NOT NULL REFERENCES threads(id) ON DELETE CASCADE,
+                    role text NOT NULL CHECK (role IN ('user', 'assistant')),
+                    content text NOT NULL,
+                    created_at timestamptz NOT NULL DEFAULT now()
+                )
+                """
+            )
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS messages_thread_idx ON messages (thread_id, id)"
+            )
 
     def drop_schema(self) -> None:
         if self._schema == "public":
@@ -155,3 +176,42 @@ class AppStore:
                 "DELETE FROM threads WHERE id = %s AND owner_id = %s", (thread_id, owner_id)
             )
             return cur.rowcount > 0
+
+    def set_thread_project(self, owner_id: UUID, thread_id: UUID, project_id: UUID) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE threads SET project_id = %s WHERE id = %s AND owner_id = %s",
+                (project_id, thread_id, owner_id),
+            )
+
+    # -- messages ------------------------------------------------------------
+
+    def add_message(
+        self, owner_id: UUID, thread_id: UUID, role: str, content: str
+    ) -> Message | None:
+        """Append a message to a thread the user owns; return None for any other thread."""
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                INSERT INTO messages (thread_id, role, content)
+                SELECT id, %s, %s FROM threads WHERE id = %s AND owner_id = %s
+                RETURNING id, role, content, created_at
+                """,
+                (role, content, thread_id, owner_id),
+            ).fetchone()
+        if row is None:
+            return None
+        return Message(id=row[0], role=row[1], content=row[2], created_at=row[3])
+
+    def list_messages(self, owner_id: UUID, thread_id: UUID) -> list[Message]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT m.id, m.role, m.content, m.created_at
+                FROM messages m JOIN threads t ON t.id = m.thread_id
+                WHERE m.thread_id = %s AND t.owner_id = %s
+                ORDER BY m.id
+                """,
+                (thread_id, owner_id),
+            ).fetchall()
+        return [Message(id=r[0], role=r[1], content=r[2], created_at=r[3]) for r in rows]

@@ -1,28 +1,11 @@
-import os
-import uuid
-
 import pytest
-from fastapi.testclient import TestClient
-
 from agentic_pm.api.main import create_app
 from agentic_pm.app_store import AppStore
 from agentic_pm.auth import create_token
 from agentic_pm.config import Settings
 
-DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 SECRET = "test-secret-" + "x" * 40
 PASSWORD = "correct horse battery"
-
-
-@pytest.fixture
-def client():
-    if not DATABASE_URL:
-        pytest.skip("TEST_DATABASE_URL is not set")
-    store = AppStore(DATABASE_URL, schema=f"api_{uuid.uuid4().hex[:8]}")
-    settings = Settings(_env_file=None, jwt_secret=SECRET)
-    with TestClient(create_app(settings, store)) as test_client:
-        yield test_client
-    store.drop_schema()
 
 
 def register(client, username, password=PASSWORD):

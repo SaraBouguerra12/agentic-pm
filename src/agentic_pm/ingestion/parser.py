@@ -1,3 +1,4 @@
+import zipfile
 from pathlib import Path
 
 TEXT_EXTENSIONS = {".md", ".markdown", ".txt"}
@@ -12,6 +13,20 @@ class EmptyDocumentError(ValueError):
     """No text could be extracted from the document."""
 
 
+class InvalidDocumentError(ValueError):
+    """The file content does not match its extension (corrupt or mislabelled)."""
+
+
+def _check_signature(path: Path, ext: str) -> None:
+    """Reject files whose content does not match their extension."""
+    if ext == ".docx" and not zipfile.is_zipfile(path):
+        raise InvalidDocumentError(f"{path.name} is not a valid DOCX file")
+    if ext == ".pdf":
+        with path.open("rb") as handle:
+            if b"%PDF-" not in handle.read(1024):
+                raise InvalidDocumentError(f"{path.name} is not a valid PDF file")
+
+
 def to_markdown(path: str | Path) -> str:
     """Convert a specification (Markdown, DOCX or PDF) to Markdown text."""
     path = Path(path)
@@ -19,6 +34,7 @@ def to_markdown(path: str | Path) -> str:
     if ext not in SUPPORTED_EXTENSIONS:
         allowed = ", ".join(sorted(SUPPORTED_EXTENSIONS))
         raise UnsupportedFormatError(f"Unsupported format '{ext}'. Supported: {allowed}")
+    _check_signature(path, ext)
 
     if ext in TEXT_EXTENSIONS:
         text = path.read_text(encoding="utf-8-sig")
