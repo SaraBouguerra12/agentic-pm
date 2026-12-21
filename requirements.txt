@@ -13,3 +13,5 @@ fastapi
 uvicorn
 PyJWT
 pwdlib[argon2]
+langgraph
+langgraph-checkpoint-postgres
